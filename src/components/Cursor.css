@@ -1,0 +1,101 @@
+/* hide the normal cursor everywhere (only added when the custom one is active) */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+/* shooting-star tail */
+.cursor-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99998;
+}
+
+/* the dot (14px) */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  pointer-events: none;
+  z-index: 99999;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+
+.cursor-dot.is-visible {
+  opacity: 1;
+}
+
+.cursor-dot-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #e23125;
+  transform-origin: 50% 100%; /* squash from the bottom, like a ball on the floor */
+  transition: background-color 0.2s ease, transform 0.12s ease-out;
+  will-change: transform;
+}
+
+/* touching something red -> cream */
+.cursor-dot.is-light .cursor-dot-inner {
+  background: #f4f2ea;
+}
+
+/* mouse button held: squashed flat, ready to jump */
+.cursor-dot.is-down .cursor-dot-inner {
+  transform: scale(1.3, 0.65);
+}
+
+/* mouse button released: bounce up and down like a ball */
+.cursor-dot.is-bounce .cursor-dot-inner {
+  animation: cursor-bounce 0.9s linear;
+}
+
+@keyframes cursor-bounce {
+  0% {
+    transform: translateY(0) scale(1.3, 0.65);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  22% {
+    transform: translateY(-26px) scale(0.88, 1.15);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  44% {
+    transform: translateY(0) scale(1.25, 0.75);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  60% {
+    transform: translateY(-12px) scale(0.94, 1.08);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  76% {
+    transform: translateY(0) scale(1.12, 0.88);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  88% {
+    transform: translateY(-4px) scale(0.98, 1.03);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* respect "reduce motion": no bounce, no squash */
+@media (prefers-reduced-motion: reduce) {
+  .cursor-dot.is-bounce .cursor-dot-inner {
+    animation: none;
+  }
+
+  .cursor-dot.is-down .cursor-dot-inner {
+    transform: none;
+  }
+}

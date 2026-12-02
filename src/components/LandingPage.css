@@ -1,0 +1,1789 @@
+/* =====================================
+   GLOBAL
+===================================== */
+
+:root {
+  --bg: #f4f2ea;
+  --red: #e23125;
+  --ink: #111111;
+  --u: min(0.68px, calc(100vw / 1250));
+
+  --sruthi-cream: #f4f3e9;
+  --sruthi-red: #e73529;
+  --sruthi-black: #171717;
+
+  --cream: #f4f2ea;
+  --black: #171717;
+  --grey: #77756f;
+  --border: #d8d5cc;
+  --mono: "Space Mono", monospace;
+  --display: "Anton", Impact, sans-serif;
+  --body: "Inter", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto !important;
+  scroll-padding-top: 90px;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  background: var(--bg);
+}
+
+body {
+  font-family: "Space Mono", monospace;
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--red);
+  color: white;
+}
+
+/* =====================================
+   SHARED ANIMATION PIECES
+===================================== */
+
+/* scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--red);
+  transform-origin: 0 50%;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* heading lines that slide up out of a mask */
+.mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.15em 0;
+  margin: -0.15em 0;
+}
+
+.mask-inner {
+  display: block;
+  will-change: transform;
+}
+
+/* masked headings are flex columns so the negative margins don't collapse */
+.section-heading,
+.contact-heading {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 3D tilt cards (skills / projects / process) */
+.tilt-3d {
+  position: relative;
+  will-change: transform;
+}
+
+.tilt-3d > *:not(.project-icon) {
+  transform: translateZ(26px);
+  transform-style: preserve-3d;
+}
+
+.tilt-3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle 240px at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.16),
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.tilt-3d:hover::after {
+  opacity: 1;
+}
+
+.magnetic {
+  display: inline-block;
+}
+
+/* 3D word ring */
+.ring-scene {
+  --r: 150px;
+  position: relative;
+  width: 100%;
+  height: 230px;
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+}
+
+.ring {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* flat dashed circle the words sit on */
+.ring::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border: 14px dashed var(--red);
+  border-radius: 50%;
+  opacity: 0.5;
+  transform: translate(-50%, -50%) rotateX(90deg);
+}
+
+.ring-word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--display);
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  backface-visibility: hidden;
+}
+
+.ring-word:nth-child(even) {
+  color: var(--red);
+}
+
+/* crossed sealing tape */
+.mq {
+  --tape-h: clamp(46px, 5.4vw, 78px);
+  position: relative;
+  overflow: hidden;
+  height: clamp(190px, 24vw, 340px);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  z-index: 2;
+}
+
+.tape {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  top: 50%;
+  height: var(--tape-h);
+  margin-top: calc(var(--tape-h) / -2);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  /* glossy tape sheen */
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2),
+    transparent 45%,
+    rgba(0, 0, 0, 0.14)
+  );
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* stitched edge lines */
+.tape::before,
+.tape::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed currentColor;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.tape::before {
+  top: 7px;
+}
+
+.tape::after {
+  bottom: 7px;
+}
+
+.tape-a {
+  background-color: var(--red);
+  color: #fff;
+  transform: rotate(-4deg);
+  z-index: 1;
+}
+
+.tape-b {
+  background-color: var(--ink);
+  color: var(--bg);
+  transform: rotate(4deg);
+  z-index: 2;
+}
+
+.tape-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.tape-set {
+  --gap: 1.8vw;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--gap);
+  padding-right: var(--gap);
+  font-family: var(--display);
+  font-size: clamp(20px, 2.6vw, 38px);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* replacement for the star icon */
+.tape-sep {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.3em;
+  height: 0.3em;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.hero {
+  margin-top: 6%;
+  padding: 0 0 35px;
+}
+
+/* Hidden until the photo + fonts are ready, then everything
+   appears together (the "is-ready" class is added by LandingPage.jsx). */
+.hero .stage {
+  transition: opacity 0.45s ease;
+}
+
+.hero:not(.is-ready) .stage {
+  opacity: 0;
+}
+
+/* the real h1, visually hidden */
+.hero-seo-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.stage {
+  position: relative;
+  width: calc(1250 * var(--u));
+  height: calc(680 * var(--u));
+  margin: 0 auto;
+}
+
+.stage > * {
+  position: absolute;
+  margin: 0;
+}
+
+.big {
+  font-family: "Anton", Impact, sans-serif;
+  color: var(--red);
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: 0;
+  font-size: calc(172 * var(--u));
+  white-space: nowrap;
+  z-index: 3;
+}
+
+.word-hello {
+  left: calc(10 * var(--u));
+  top: calc(85 * var(--u));
+}
+
+.word-meet {
+  left: calc(60 * var(--u));
+  top: calc(425 * var(--u));
+}
+
+.word-name {
+  left: calc(730 * var(--u));
+  top: calc(520 * var(--u));
+}
+
+.hero-photo {
+  left: calc(350 * var(--u));
+  top: 0;
+  width: calc(385 * var(--u));
+  height: calc(600 * var(--u));
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  position: relative;
+}
+
+.placeholder-text {
+  left: calc(720 * var(--u));
+  top: calc(165 * var(--u));
+  font-size: calc(46 * var(--u));
+  color: var(--red);
+  white-space: nowrap;
+  z-index: 4;
+  font-family: 'Space Mono', monospace;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--ink);
+  vertical-align: text-bottom;
+  margin: 0 0.12em 0 0.02em;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.tagline {
+  left: calc(780 * var(--u));
+  top: calc(478 * var(--u));
+  font-size: calc(21 * var(--u));
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  z-index: 4;
+  font-family: 'Space Mono', monospace;
+}
+
+@media (max-width: 991.98px) {
+  .hero {
+    height: calc(100svh - 54px);
+    margin-top: 60px;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .stage {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 2svh 4vw 1.5svh;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .stage > * {
+    position: relative;
+    inset: auto;
+    margin: 0;
+  }
+
+  .big {
+    width: fit-content;
+    max-width: 100%;
+    font-size: clamp(38px, min(17vw, 9.5svh), 105px);
+    line-height: 0.95;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+
+  .word-hello {
+    order: 1;
+    align-self: flex-start;
+  }
+
+  .placeholder-text {
+    order: 2;
+    left: auto;
+    top: auto;
+    align-self: flex-end;
+    width: fit-content;
+    max-width: 100%;
+    font-size: clamp(14px, min(5.5vw, 3.5svh), 34px);
+    line-height: 1.2;
+    white-space: nowrap;
+    margin-top: 0.5svh;
+    flex: 0 0 auto;
+  }
+
+  .hero-photo {
+    order: 3;
+    left: auto;
+    top: auto;
+    align-self: center;
+    width: min(100%, 330px);
+    height: auto;
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    z-index: 1;
+  }
+
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  .word-meet {
+    order: 4;
+    align-self: flex-start;
+    flex: 0 0 auto;
+  }
+
+  .tagline {
+    order: 5;
+    left: auto;
+    top: auto;
+    align-self: stretch;
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(8px, min(2.7vw, 1.8svh), 15px);
+    line-height: 1.35;
+    letter-spacing: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    margin-top: 0.7svh;
+    flex: 0 0 auto;
+  }
+
+  .word-name {
+    order: 8;
+    align-self: flex-end;
+    flex: 0 0 auto;
+    margin-top: 0.5svh;
+  }
+}
+
+@media (max-width: 575.98px) and (max-height: 600px) {
+  .hero {
+    height: calc(100svh - 44px);
+  }
+
+  .stage {
+    padding-top: 1svh;
+    padding-bottom: 1svh;
+  }
+
+  .big {
+    font-size: clamp(32px, min(15vw, 8.5svh), 65px);
+  }
+
+  .placeholder-text {
+    font-size: clamp(12px, min(4.8vw, 3svh), 22px);
+  }
+
+  .tagline {
+    font-size: clamp(7px, min(2.5vw, 1.6svh), 10px);
+  }
+}
+
+@media (max-width: 350px) and (min-height: 601px) {
+  .stage {
+    padding-left: 3vw;
+    padding-right: 3vw;
+  }
+
+  .big {
+    font-size: clamp(34px, 15.5vw, 54px);
+  }
+
+  .placeholder-text {
+    font-size: clamp(12px, 4.7vw, 16px);
+  }
+
+  .tagline {
+    font-size: 8px;
+  }
+}
+
+/* =====================================
+   SEE SOME MORE OF ME SECTION
+===================================== */
+
+.animation-section {
+  position: relative;
+  width: 100%;
+  height: 105svh;
+  min-height: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2vw;
+  background: #f5f4f3;
+  text-align: center;
+}
+
+.animation-section > .container-fluid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+#section-one {
+  height: 100vh;
+  height: 100svh;
+  min-height: 100vh;
+  min-height: 100svh;
+  z-index: 3;
+  background: var(--sruthi-cream);
+}
+
+.letter-heading {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0;
+  text-align: center;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(2rem, 6.5vw, 5rem);
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  perspective: 500px;
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+  color: #e23125;
+  white-space: pre;
+  will-change: transform;
+}
+
+@media (max-width: 576px) {
+  .animation-section {
+    padding: 20px;
+  }
+
+  #section-one {
+    height: 100svh;
+    min-height: 100svh;
+  }
+
+  .letter-heading {
+    font-size: clamp(1.8rem, 9vw, 3rem);
+    letter-spacing: 0;
+  }
+}
+
+/* =====================================
+   PINNED SERVICES SECTION
+===================================== */
+
+.sruthi-section {
+  position: relative;
+  height: 400vh;
+  background: var(--sruthi-cream);
+  isolation: isolate;
+}
+
+.sruthi-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 500px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  background: var(--sruthi-cream);
+}
+
+.sruthi-inner {
+  width: 100%;
+  max-width: 1800px;
+  padding-inline: clamp(16px, 1.1vw, 24px);
+  margin-inline: auto;
+}
+
+.sruthi-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  width: 100%;
+}
+
+/* LEFT CONTENT */
+
+.sruthi-left {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  padding-right: clamp(16px, 2vw, 36px);
+  text-align: right;
+  background: var(--sruthi-cream);
+}
+
+.sruthi-title {
+  margin: 0 0 17px;
+  color: var(--sruthi-red);
+  font-family: "Anton", sans-serif;
+  font-size: clamp(30px, 3.65vw, 61px);
+  line-height: 1.12;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.sruthi-description {
+  max-width: 790px;
+  margin: 0 0 32px auto;
+  color: #242424;
+  font-family: "Space Mono", monospace;
+  font-size: clamp(14px, 1.3vw, 22px);
+  line-height: 1.48;
+  font-weight: 400;
+}
+
+.sruthi-cta {
+  display: inline-block;
+  color: var(--sruthi-red);
+  text-decoration: none;
+  font-family: "Space Mono", monospace;
+  font-size: 13px;
+  transition: color 0.25s ease;
+}
+
+.sruthi-cta:hover {
+  color: var(--sruthi-black);
+}
+
+/* RIGHT SCROLLING PANEL
+   Opacity is driven directly by the scroll (JS), so it is NOT
+   transitioned here. Only the small rise + visibility are. */
+
+.sruthi-right {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding-left: clamp(14px, 2vw, 34px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: transform 0.35s ease, visibility 0.35s;
+}
+
+.sruthi-right.is-visible {
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.sruthi-services {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1vw, 15px);
+  will-change: transform;
+}
+
+.sruthi-service {
+  flex: 0 0 auto;
+  position: relative;
+  margin: 0;
+  color: var(--sruthi-black);
+  font-family: "Anton", sans-serif;
+  font-size: clamp(44px, 6.1vw, 104px);
+  font-weight: 400;
+  line-height: 0.99;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  overflow-wrap: normal;
+  word-break: normal;
+  filter: blur(0);
+  opacity: 1;
+  transform-origin: left center;
+  transition: filter 0.18s linear, opacity 0.18s linear;
+}
+
+.sruthi-service.is-active {
+  filter: blur(0);
+  opacity: 1;
+}
+
+.sruthi-service.is-below-1 {
+  filter: blur(2px);
+  opacity: 0.55;
+}
+
+.sruthi-service.is-below-2 {
+  filter: blur(5px);
+  opacity: 0.25;
+}
+
+.sruthi-service.is-below-3 {
+  filter: blur(8px);
+  opacity: 0.1;
+}
+
+.sruthi-service.is-below-4 {
+  filter: blur(11px);
+  opacity: 0.035;
+}
+
+/* TABLETS */
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .sruthi-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  }
+
+  .sruthi-left {
+    padding-right: 18px;
+  }
+
+  .sruthi-right {
+    padding-left: 18px;
+  }
+
+  .sruthi-title {
+    font-size: clamp(29px, 4vw, 44px);
+  }
+
+  .sruthi-description {
+    font-size: clamp(14px, 1.65vw, 18px);
+  }
+
+  .sruthi-service {
+    font-size: clamp(43px, 6.4vw, 70px);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  .sruthi-section {
+    height: 400vh;
+  }
+
+  .sruthi-sticky {
+    height: 100vh;
+    height: 100svh;
+    min-height: 580px;
+    padding: 20px 0;
+    align-items: stretch;
+    top: calc(var(--navbar-height, 70px) + 10px);
+  }
+
+  .sruthi-inner {
+    height: 100%;
+    padding-inline: 20px;
+    display: flex;
+    align-items: center;
+  }
+
+  .sruthi-layout {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: clamp(20px, 4vh, 34px);
+    align-items: stretch;
+  }
+
+  .sruthi-left {
+    z-index: 2;
+    padding: 0;
+    text-align: left;
+    align-self: start;
+    background: var(--sruthi-cream);
+  }
+
+  .sruthi-title {
+    max-width: 600px;
+    margin-bottom: 14px;
+    font-size: clamp(32px, 7.7vw, 55px);
+    line-height: 1.04;
+  }
+
+  .sruthi-description {
+    max-width: 600px;
+    margin: 0 0 18px;
+    font-size: clamp(13px, 3.5vw, 16px);
+    line-height: 1.45;
+  }
+
+  .sruthi-cta {
+    font-size: 12px;
+  }
+
+  .sruthi-right {
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    padding: 0;
+    align-items: center;
+    align-self: stretch;
+    overflow: hidden;
+    background: var(--sruthi-cream);
+  }
+
+  .sruthi-services {
+    width: 100%;
+    gap: clamp(10px, 2vh, 16px);
+  }
+
+  .sruthi-service {
+    font-size: clamp(39px, 10.5vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+
+  .ring-scene {
+    --r: 110px;
+    height: 190px;
+    margin-top: 30px;
+  }
+
+  .ring-word {
+    font-size: 22px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .sruthi-sticky {
+    min-height: 560px;
+  }
+
+  .sruthi-inner {
+    padding-inline: 16px;
+  }
+
+  .sruthi-layout {
+    gap: 20px;
+  }
+
+  .sruthi-title {
+    font-size: clamp(29px, 8vw, 35px);
+  }
+
+  .sruthi-description {
+    font-size: 12.5px;
+    line-height: 1.42;
+    margin-bottom: 14px;
+  }
+
+  .sruthi-service {
+    font-size: clamp(34px, 10vw, 40px);
+  }
+
+  .sruthi-services {
+    gap: 12px;
+  }
+}
+
+/* SHORT DESKTOP SCREENS */
+
+@media (min-width: 768px) and (max-height: 650px) {
+  .sruthi-title {
+    font-size: clamp(28px, 3.2vw, 43px);
+  }
+
+  .sruthi-description {
+    font-size: clamp(13px, 1.15vw, 17px);
+    margin-bottom: 20px;
+  }
+
+  .sruthi-service {
+    font-size: clamp(42px, 5.4vw, 72px);
+  }
+
+  .sruthi-services {
+    gap: 8px;
+  }
+}
+
+/* =====================================================
+   ABOUT / SKILLS / PROJECTS / APPROACH / CONTACT
+===================================================== */
+
+.eyebrow1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: var(--red);
+  font: 700 10px/1.5 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.eyebrow1::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: currentColor;
+}
+
+.portfolio-section1 {
+  position: relative;
+  padding: clamp(80px, 10vw, 145px) clamp(20px, 6vw, 90px);
+  background: var(--cream);
+}
+
+.section-heading {
+  max-width: 1050px;
+  margin: 0;
+  font: 400 clamp(43px, 8vw, 112px) / 0.98 var(--display);
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+/* highlighted (red) line inside a heading */
+.section-heading .hl {
+  color: var(--red);
+}
+
+.section-intro {
+  max-width: 650px;
+  margin: 24px 0 0;
+  color: #55534e;
+  font: 400 15px/1.85 var(--body);
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(30px, 7vw, 110px);
+  align-items: start;
+  margin-top: 50px;
+}
+
+.about-copy {
+  max-width: 700px;
+  color: #33322e;
+  font: 400 clamp(15px, 1.4vw, 19px) / 1.9 var(--body);
+}
+
+.about-stat {
+  padding-top: 18px;
+  border-top: 1px solid #bcb9b0;
+  font: 700 11px/1.8 var(--mono);
+  text-transform: uppercase;
+}
+
+.about-stat strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--red);
+  font: 400 clamp(50px, 7vw, 85px) / 1 var(--display);
+}
+
+.about-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.outline-pill {
+  padding: 9px 13px;
+  border: 1px solid #c8c5bc;
+  border-radius: 30px;
+  color: #383630;
+  font-size: 10px;
+}
+
+/* SKILLS */
+
+.skills-section {
+  padding-top: 20px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 45px;
+}
+
+.skill-card {
+  min-height: 155px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+  /* transform is driven by Framer Motion, so it is not transitioned here */
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.skill-card:hover {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+
+.skill-card > i {
+  font-size: 25px;
+}
+
+.skill-card h3 {
+  margin: 25px 0 7px;
+  font: 400 clamp(20px, 2vw, 28px) / 1 var(--display);
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.skill-card p {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.7;
+  opacity: 0.75;
+}
+
+/* PROJECTS */
+
+.projects-section {
+  background: var(--black);
+  color: var(--cream);
+  overflow: hidden;
+}
+
+.projects-section > *:not(.projects-ghost) {
+  position: relative;
+  z-index: 2;
+}
+
+.projects-ghost {
+  position: absolute;
+  right: -2vw;
+  top: 4%;
+  z-index: 0;
+  color: rgba(244, 242, 234, 0.045);
+  font-family: var(--display);
+  font-size: clamp(180px, 34vw, 520px);
+  line-height: 0.8;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.projects-section .eyebrow1 {
+  color: #ff7165;
+}
+
+.projects-section .section-heading .hl {
+  color: #ff7165;
+}
+
+.projects-section .section-intro {
+  color: #c8c5bd;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 45px;
+}
+
+.project-card1 {
+  position: relative;
+  min-height: 340px;
+  padding: clamp(25px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid #3b3b3b;
+  background: #222;
+  transition: border-color 0.3s ease;
+}
+
+/* overflow must stay visible for the 3D depth of the content */
+.project-card1.tilt-3d {
+  overflow: visible;
+}
+
+.project-card1:hover {
+  border-color: #ff7165;
+}
+
+.project-number {
+  color: #ff7165;
+  font: 700 10px var(--mono);
+  letter-spacing: 0.08em;
+}
+
+.project-icon {
+  position: absolute;
+  top: 23px;
+  right: 23px;
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #555;
+  border-radius: 50%;
+  color: #ff7165;
+  font-size: 25px;
+  transition: transform 0.35s ease;
+}
+
+.project-card1:hover .project-icon {
+  transform: rotate(12deg) scale(1.08);
+}
+
+.project-card1 h3 {
+  margin: 55px 0 12px;
+  font: 400 clamp(36px, 5vw, 65px) / 0.98 var(--display);
+  text-transform: uppercase;
+}
+
+.project-card1 p {
+  max-width: 500px;
+  margin: 0 0 23px;
+  color: #c7c4bd;
+  font: 400 13px/1.8 var(--body);
+}
+
+.project-tags1 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.project-tags1 span {
+  padding: 7px 10px;
+  border: 1px solid #505050;
+  border-radius: 30px;
+  color: #e5e2da;
+  font: 400 9px var(--mono);
+}
+
+/* =====================================
+   SHUTTER TRANSITION (Projects -> Approach)
+===================================== */
+
+/* tall wrapper = scroll distance, sticky child = what you see while pinned */
+.shutter-wrap {
+  position: relative;
+  height: 260vh;
+  background: var(--cream);
+}
+
+.shutter-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.shutter-content {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.shutter-content > .portfolio-section1 {
+  width: 100%;
+  padding-top: clamp(36px, 7vh, 100px);
+  padding-bottom: clamp(36px, 7vh, 100px);
+}
+
+/* dark cover, same colour as the Projects section; a hole is cut out of it */
+.shutter-cover {
+  position: absolute;
+  inset: -3px; /* bleed past every edge so no sliver shows on any screen */
+  z-index: 5;
+  background: var(--black);
+  pointer-events: none;
+  will-change: clip-path;
+  transform: translateZ(0); /* own GPU layer, avoids sub-pixel seams while scrolling */
+}
+
+/* no pin: phones, short screens, reduced motion */
+.shutter-wrap.is-plain {
+  height: auto;
+}
+
+.shutter-wrap.is-plain .shutter-sticky {
+  position: relative;
+  height: auto;
+  overflow: visible;
+}
+
+.shutter-wrap.is-plain .shutter-content {
+  height: auto;
+  display: block;
+  transform: none !important;
+}
+
+.shutter-wrap.is-plain .shutter-content > .portfolio-section1 {
+  padding-top: clamp(80px, 10vw, 145px);
+  padding-bottom: clamp(80px, 10vw, 145px);
+}
+
+/* APPROACH */
+
+.process-line {
+  width: 100%;
+  height: 2px;
+  margin-top: 50px;
+  background: var(--red);
+  transform-origin: 0 50%;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 28px;
+}
+
+.process-card1 {
+  padding-top: 18px;
+  border-top: 2px solid var(--red);
+}
+
+.process-number {
+  display: block;
+  color: var(--red);
+  font: 700 10px var(--mono);
+}
+
+.process-card1 h3 {
+  margin: 25px 0 12px;
+  font: 400 clamp(26px, 3vw, 40px) / 1 var(--display);
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.process-card1 p {
+  color: #55534e;
+  font: 400 13px/1.8 var(--body);
+}
+
+/* CONTACT */
+
+.contact-section1 {
+  padding: clamp(80px, 12vw, 160px) clamp(20px, 6vw, 90px) 25px;
+  background: var(--red);
+  color: white;
+}
+
+.contact-section1 .eyebrow1 {
+  color: white;
+}
+
+.contact-heading {
+  max-width: 1150px;
+  margin: 0;
+  font: 400 clamp(58px, 11.5vw, 155px) / 0.87 var(--display);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.contact-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  margin-top: 55px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.contact-copy {
+  max-width: 500px;
+  margin: 0;
+  font: 400 14px/1.9 var(--body);
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 20px;
+  background: var(--cream);
+  color: var(--black);
+  font: 700 11px var(--mono);
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.contact-link:hover {
+  background: white;
+  color: var(--black);
+}
+
+.back-top {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* NEW SECTIONS - RESPONSIVE */
+
+@media (max-width: 767px) {
+  .portfolio-section1 {
+    padding: 75px 20px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 30px;
+  }
+
+  .about-copy {
+    font-size: 15px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 30px;
+  }
+
+  .skill-card {
+    min-height: 130px;
+    padding: 16px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    margin-top: 30px;
+  }
+
+  .project-card1 {
+    min-height: 300px;
+    padding: 25px;
+  }
+
+  .process-line {
+    margin-top: 35px;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 22px;
+  }
+
+  .contact-section1 {
+    padding: 75px 20px 22px;
+  }
+
+  .contact-heading {
+    font-size: clamp(55px, 13vw, 95px);
+  }
+
+  .contact-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 35px;
+  }
+}
+
+@media (max-width: 991.98px) and (min-width: 768px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  .skill-card h3 {
+    font-size: 19px;
+  }
+
+  .project-icon {
+    width: 48px;
+    height: 48px;
+    top: 18px;
+    right: 18px;
+    font-size: 20px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .caret {
+    animation: none;
+  }
+
+  .letter,
+  .sruthi-right,
+  .sruthi-service,
+  .sruthi-cta {
+    will-change: auto;
+    transition: none;
+  }
+}
+
+/* =====================================
+   DARK THEME (set by html[data-bs-theme="dark"])
+===================================== */
+
+html[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --bg: #191919;
+  --cream: #191919;
+  --ink: #f4f2ea;
+  --border: #393939;
+  --sruthi-cream: #191919;
+  --sruthi-black: #f4f2ea;
+}
+
+html[data-bs-theme="dark"] body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+html[data-bs-theme="dark"] .hero,
+html[data-bs-theme="dark"] .animation-section,
+html[data-bs-theme="dark"] .portfolio-section1,
+html[data-bs-theme="dark"] .sruthi-section,
+html[data-bs-theme="dark"] .sruthi-sticky,
+html[data-bs-theme="dark"] .sruthi-left,
+html[data-bs-theme="dark"] .sruthi-right {
+  background-color: var(--cream);
+}
+
+html[data-bs-theme="dark"] .sruthi-description,
+html[data-bs-theme="dark"] .about-copy,
+html[data-bs-theme="dark"] .section-intro,
+html[data-bs-theme="dark"] .process-card1 p {
+  color: #c5c2ba;
+}
+
+html[data-bs-theme="dark"] .sruthi-service {
+  color: #f4f2ea;
+}
+
+html[data-bs-theme="dark"] .outline-pill {
+  color: #f4f2ea;
+  border-color: #494949;
+}
+
+html[data-bs-theme="dark"] .about-stat {
+  border-color: #494949;
+}
+
+html[data-bs-theme="dark"] .skill-card {
+  border-color: #393939;
+  color: #f4f2ea;
+}
+
+html[data-bs-theme="dark"] .skill-card:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #ffffff;
+}
+
+html[data-bs-theme="dark"] .projects-section {
+  background: #0c0c0c;
+}
+
+html[data-bs-theme="dark"] .projects-section h2 {
+  color: #c8c5bd;
+}
+
+html[data-bs-theme="dark"] .projects-section .section-heading .hl {
+  color: #ff7165;
+}
+
+html[data-bs-theme="dark"] .project-card1 {
+  background: #171717;
+  border-color: #393939;
+}
+
+html[data-bs-theme="dark"] .project-card1:hover {
+  border-color: #ff7165;
+}
+
+html[data-bs-theme="dark"] .project-card1 p,
+html[data-bs-theme="dark"] .project-card1 h3 {
+  color: #c8c5bd;
+}
+
+html[data-bs-theme="dark"] .contact-section1 {
+  background: #a9221a;
+}
+
+html[data-bs-theme="dark"] .contact-link {
+  background: #f4f2ea;
+  color: #171717;
+}
+
+html[data-bs-theme="dark"] .contact-link:hover {
+  background: #ffffff;
+  color: #171717;
+}
+
+/* shutter cover must match the dark Projects background */
+html[data-bs-theme="dark"] .shutter-cover {
+  background: #0c0c0c;
+}
+
+html[data-bs-theme="dark"] .shutter-wrap,
+html[data-bs-theme="dark"] .shutter-sticky {
+  background: var(--cream);
+}
+
+
+/* ==========================================
+   APPROACH — SHUTTER ON ALL SCREENS
+   Pinned full-screen, content centered below navbar
+========================================== */
+
+:root {
+  --approach-navbar-offset: 112px; /* desktop navbar height + its top gap */
+}
+
+/* ---------- ALL SCREENS tall enough to pin ---------- */
+@media (min-height: 561px) {
+
+  /* Sticky layer stays FULL SCREEN so the dark cover reaches the top */
+  .shutter-sticky {
+    top: 0;
+    height: 100svh;
+    min-height: 0;
+  }
+
+  /* Reserve navbar space with padding, center the rest */
+  .shutter-content {
+    height: 100%;
+    padding-top: var(--approach-navbar-offset);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .shutter-content > .portfolio-section1 {
+    width: 100%;
+    padding-top: clamp(25px, 5vh, 48px);
+    padding-bottom: clamp(25px, 5vh, 48px);
+  }
+
+  .approach-section .section-heading {
+    margin-bottom: 0;
+  }
+
+  .approach-section .process-line {
+    margin-top: clamp(25px, 5vh, 50px);
+  }
+
+  .approach-section .process-grid {
+    margin-top: 28px;
+  }
+}
+
+/* ---------- SHORT DESKTOP / LAPTOP ---------- */
+@media (min-width: 768px) and (max-height: 650px) and (min-height: 561px) {
+
+  .shutter-content > .portfolio-section1 {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .approach-section .section-heading {
+    font-size: clamp(38px, 6vw, 76px);
+  }
+
+  .approach-section .process-line {
+    margin-top: 24px;
+  }
+
+  .approach-section .process-grid {
+    margin-top: 20px;
+    gap: 20px;
+  }
+
+  .process-card1 h3 {
+    font-size: clamp(23px, 2.5vw, 32px);
+    margin-top: 18px;
+  }
+
+  .process-card1 p {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+}
+
+/* ---------- PHONES (portrait) ---------- */
+@media (max-width: 767px) and (min-height: 561px) {
+
+  :root {
+    --approach-navbar-offset: 84px; /* mobile navbar height + gap, adjust if needed */
+  }
+
+  /* shorter pin distance feels better on touch */
+  .shutter-wrap {
+    height: 220vh;
+  }
+
+  .shutter-content > .portfolio-section1 {
+    padding: 14px 20px 18px;
+  }
+
+  .approach-section .eyebrow1 {
+    margin-bottom: 12px;
+  }
+
+  .approach-section .section-heading {
+    font-size: clamp(30px, 9.6vw, 52px);
+    line-height: 1;
+  }
+
+  .approach-section .process-line {
+    margin-top: clamp(14px, 2.5svh, 24px);
+  }
+
+  .approach-section .process-grid {
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .process-card1 {
+    padding-top: 10px;
+  }
+
+  .process-card1 h3 {
+    margin: 12px 0 6px;
+    font-size: clamp(22px, 6.4vw, 28px);
+  }
+
+  .process-card1 p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+}
+
+/* ---------- SMALL PHONES (short height) ---------- */
+@media (max-width: 767px) and (min-height: 561px) and (max-height: 700px) {
+
+  .approach-section .section-heading {
+    font-size: clamp(28px, 8.6vw, 40px);
+  }
+
+  .approach-section .process-grid {
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .process-card1 h3 {
+    margin: 8px 0 4px;
+    font-size: 20px;
+  }
+
+  .process-card1 p {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+}
+
+/* =====================================
+   PINNED SERVICES: PHONE FIX
+===================================== */
+
+@media (max-width: 767px) {
+  /* The list starts at the TOP of its panel (no centring), so the scroll
+     maths lines up exactly. A centred list that is taller than the panel
+     overflowed upward and every word sat ~80px too high. */
+  .sruthi-right {
+    align-items: flex-start;
+
+    /* soft fade where words leave the top, instead of a hard cut */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 44px);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 44px);
+  }
+
+  /* blur / fade follows the scroll more closely */
+  .sruthi-service {
+    transition-duration: 0.12s;
+  }
+}

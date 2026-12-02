@@ -1,13 +1,33 @@
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: "Space Mono", monospace;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
     monospace;
+}
+
+/* =========================================
+   DARK MODE: ONE BACKGROUND COLOUR FOR EVERY PAGE
+   (Landing used #191919, About and Services #151515; Contact, Work and
+   the footer already used #111111. These rules are a little more specific
+   than the page files, so they win without editing them.)
+========================================= */
+
+html[data-bs-theme="dark"]:root {
+  --bg: #111111;
+  --cream: #111111;
+  --sruthi-cream: #111111;
+}
+
+html[data-bs-theme="dark"] body {
+  background: #111111;
+}
+
+html[data-bs-theme="dark"] body .about-page,
+html[data-bs-theme="dark"] body .services-page {
+  --cream: #111111;
 }

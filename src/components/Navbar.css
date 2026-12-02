@@ -1,0 +1,651 @@
+/* =====================================
+   NAVBAR VARIABLES
+   (No global html / body / * rules here any more:
+   page backgrounds and scrolling are handled by the pages.)
+===================================== */
+
+:root {
+  --red: #e23125;
+}
+
+
+/* =====================================
+   PREMIUM FLOATING GLASS NAVBAR
+===================================== */
+
+.nav-outer {
+  position: fixed;
+  top: 12px;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+
+  display: flex;
+  justify-content: center;
+
+  padding: 0 18px;
+  pointer-events: none;
+}
+
+.site-nav {
+  position: relative;
+  isolation: isolate;
+
+  pointer-events: auto;
+
+  width: 100%;
+  max-width: 1066px;
+
+  padding: 8px 16px;
+  border-radius: 22px;
+
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.site-nav::before {
+  content: "";
+  position: absolute;
+
+  top: 0;
+  left: 18px;
+  right: 18px;
+
+  height: 1px;
+
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+.site-nav .navbar {
+  position: relative;
+  z-index: 1;
+
+  padding: 0;
+  min-height: 0;
+}
+
+@media (hover: hover) and (min-width: 992px) {
+  .site-nav:hover {
+    background: rgba(255, 255, 255, 0.62);
+
+    border-color: rgba(255, 255, 255, 0.95);
+
+    box-shadow:
+      0 12px 38px rgba(30, 20, 10, 0.09),
+      0 3px 10px rgba(30, 20, 10, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+}
+
+
+/* =====================================
+   BRAND LOGO
+===================================== */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  flex-shrink: 0;
+
+  color: var(--red);
+
+  font-family: Inter, sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: #fff;
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.brand-logo {
+  height: 45px;
+  width: auto;
+
+  object-fit: contain;
+  display: block;
+}
+
+
+/* =====================================
+   NAVIGATION LINKS
+===================================== */
+
+.nav-center {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  white-space: nowrap;
+}
+
+.site-nav .nav-link {
+  position: relative;
+  z-index: 2;
+
+  padding: 6px 10px;
+
+  color: var(--red);
+
+  font-family: "Anton", Impact, sans-serif;
+
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.2;
+
+  white-space: nowrap;
+
+  transition: color 0.2s ease;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active {
+  color: #000;
+}
+
+
+/* =====================================
+   LIMELIGHT ACTIVE EFFECT
+===================================== */
+
+.limelight {
+  position: absolute;
+
+  top: 0;
+  left: -999px;
+
+  z-index: 1;
+
+  width: 38px;
+  height: 4px;
+
+  border-radius: 999px;
+
+  background-color: var(--red);
+
+  box-shadow: 0 0 14px rgba(8, 8, 8, 0.85);
+
+  pointer-events: none;
+}
+
+.limelight.ready {
+  transition: left 0.4s ease-in-out;
+}
+
+.limelight-beam {
+  position: absolute;
+
+  left: -30%;
+  top: 4px;
+
+  width: 160%;
+  height: var(--beam-h, 40px);
+
+  pointer-events: none;
+
+  clip-path: polygon(5% 100%, 25% 0, 75% 0, 95% 100%);
+
+  background: linear-gradient(
+    to bottom,
+    rgba(226, 49, 37, 0.32),
+    transparent
+  );
+}
+
+
+/* =====================================
+   ANIMATED MOBILE MENU ICON (Lottie)
+===================================== */
+
+.navbar-toggler {
+  padding: 0;
+
+  border: 0;
+  border-radius: 12px;
+
+  box-shadow: none !important;
+  outline: none;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.navbar-toggler:focus,
+.navbar-toggler:active {
+  outline: none;
+  box-shadow: none !important;
+}
+
+.navbar-toggler:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+
+.menu-lottie {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  color: var(--red);
+
+  cursor: pointer;
+  outline: none;
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition: color 0.2s ease;
+}
+
+.menu-lottie svg {
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  overflow: visible;
+  outline: none;
+}
+
+.menu-lottie path[stroke],
+.menu-lottie line[stroke],
+.menu-lottie polyline[stroke] {
+  stroke: currentColor !important;
+}
+
+
+/* =====================================
+   TABLET AND MOBILE NAVBAR
+===================================== */
+
+@media (max-width: 991.98px) {
+  .nav-outer {
+    top: 8px;
+    padding: 0 10px;
+  }
+
+  .site-nav {
+    padding: 10px 14px;
+    border-radius: 19px;
+
+    background: rgba(255, 255, 255, 0.2);
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
+
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .site-nav .navbar {
+    min-height: 40px;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .nav-center {
+    position: static;
+    transform: none;
+
+    display: block;
+
+    width: 100%;
+    padding-top: 12px;
+  }
+
+  .site-nav .navbar-collapse,
+  .site-nav .navbar-nav {
+    width: 100%;
+  }
+
+  .site-nav .nav-link {
+    display: block;
+
+    padding: 12px 3px;
+
+    font-size: 15px;
+
+    border-top: 1px solid rgba(0, 0, 0, 0.07);
+  }
+
+  .limelight {
+    display: none;
+  }
+}
+
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 575.98px) {
+  .nav-outer {
+    top: 6px;
+    padding: 0 8px;
+  }
+
+  .site-nav {
+    border-radius: 17px;
+    padding: 9px 12px;
+  }
+}
+
+
+/* =====================================
+   NAV-LINK LETTER ROLL ANIMATION
+===================================== */
+
+.site-nav .nav-link {
+  display: inline-block;
+  position: relative;
+
+  overflow: visible;
+  vertical-align: middle;
+
+  line-height: 1.2;
+  isolation: isolate;
+}
+
+.site-nav .nav-link .roll-viewport {
+  display: block;
+  position: relative;
+
+  height: 1.2em;
+
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.site-nav .nav-link .roll-row {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  display: block;
+  width: 100%;
+
+  white-space: pre;
+  line-height: 1.2;
+}
+
+.site-nav .nav-link .roll-row-top {
+  position: relative;
+}
+
+/* No permanent will-change here: it would keep ~35 extra GPU layers
+   alive all the time. The browser promotes them while they animate. */
+.site-nav .nav-link .roll-letter {
+  display: inline-block;
+
+  transform: translate3d(0, 0, 0);
+
+  transition: transform 450ms cubic-bezier(0.76, 0, 0.24, 1);
+
+  transition-delay: var(--letter-delay, 0ms);
+}
+
+.site-nav .nav-link .roll-row-bottom .roll-letter {
+  transform: translate3d(0, 115%, 0);
+}
+
+.site-nav .nav-link:hover .roll-row-top .roll-letter,
+.site-nav .nav-link:focus-visible .roll-row-top .roll-letter {
+  transform: translate3d(0, -115%, 0);
+}
+
+.site-nav .nav-link:hover .roll-row-bottom .roll-letter,
+.site-nav .nav-link:focus-visible .roll-row-bottom .roll-letter {
+  transform: translate3d(0, 0, 0);
+}
+
+.site-nav .nav-link:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (max-width: 991.98px) {
+  .site-nav .nav-link {
+    display: block;
+    width: 100%;
+    padding: 12px 3px;
+  }
+
+  .site-nav .nav-link .roll-viewport {
+    width: max-content;
+    max-width: 100%;
+  }
+}
+
+
+/* =====================================
+   ANIMATED BULB THEME TOGGLE
+===================================== */
+
+.bulb-toggle {
+  width: 44px;
+  height: 44px;
+
+  padding: 8px;
+
+  flex: 0 0 44px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-left: auto;
+
+  background: #ffffff;
+  color: #111111;
+
+  border: 1px solid rgba(226, 49, 37, 0.16) !important;
+
+  border-radius: 50%;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.25s ease,
+    box-shadow 0.3s ease;
+}
+
+.bulb-toggle:hover {
+  background: #fff2ef;
+  color: var(--red);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 5px 16px rgba(226, 49, 37, 0.12);
+}
+
+.bulb-toggle:active {
+  transform: scale(0.94);
+}
+
+.bulb-toggle:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+
+.bulb-toggle svg {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  overflow: visible;
+}
+
+.bulb-filament {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  opacity: 1;
+
+  transition:
+    stroke-dashoffset 0.35s ease-in-out,
+    opacity 0.35s ease-in-out;
+}
+
+.bulb-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  transform: scale(1);
+  opacity: 1;
+
+  transition:
+    transform 0.35s ease-in-out,
+    opacity 0.35s ease-in-out;
+}
+
+.bulb-toggle.is-dark .bulb-filament {
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.bulb-toggle.is-dark .bulb-rays {
+  transform: scale(0.5);
+  opacity: 0;
+}
+
+@media (min-width: 992px) {
+  .bulb-toggle {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .site-nav .navbar-toggler {
+    margin-left: 0 !important;
+  }
+
+  #mainNav .bulb-toggle {
+    display: flex;
+
+    width: 42px;
+    height: 42px;
+
+    flex: 0 0 42px;
+
+    margin: 12px 0 2px auto;
+  }
+}
+
+
+/* =====================================
+   DARK THEME - NAVBAR
+===================================== */
+
+html[data-bs-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-bs-theme="dark"] .site-nav {
+  background: rgba(28, 28, 28, 0.72);
+
+  border-color: rgba(255, 255, 255, 0.12);
+
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+}
+
+html[data-bs-theme="dark"] .site-nav::before {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+html[data-bs-theme="dark"] .site-nav .nav-link {
+  color: #ff7165;
+}
+
+html[data-bs-theme="dark"] .site-nav .nav-link:hover,
+html[data-bs-theme="dark"] .site-nav .nav-link.active {
+  color: #ffffff;
+}
+
+html[data-bs-theme="dark"] .brand:hover {
+  color: #ff7165;
+}
+
+html[data-bs-theme="dark"] .menu-lottie {
+  color: #ff7165;
+}
+
+html[data-bs-theme="dark"] .bulb-toggle {
+  background: #111111;
+  color: #ffffff;
+
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+html[data-bs-theme="dark"] .bulb-toggle:hover {
+  background: #292929;
+  color: #ff7165;
+}
+
+@media (hover: hover) and (min-width: 992px) {
+  html[data-bs-theme="dark"] .site-nav:hover {
+    background: rgba(30, 30, 30, 0.94);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+}
+
+@media (max-width: 991.98px) {
+  html[data-bs-theme="dark"] .site-nav {
+    background: rgba(24, 24, 24, 0.88);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  html[data-bs-theme="dark"] .site-nav .nav-link {
+    border-top-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav .nav-link .roll-letter {
+    transition: none;
+    transition-delay: 0ms;
+  }
+
+  .limelight.ready {
+    transition: none;
+  }
+}

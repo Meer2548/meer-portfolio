@@ -1,0 +1,188 @@
+/* =========================================
+   FOOTER
+   (Fonts are loaded once in public/index.html,
+   not with @import here.)
+========================================= */
+
+.site-footer {
+  --footer-bg: #f4f2ea;
+  --footer-fg: #171717;
+  --footer-muted: #77756f;
+  --footer-line: rgba(23, 23, 23, 0.17);
+  --footer-red: #e23125;
+
+  width: 100%;
+  padding: 30px 0 25px;
+  border-top: 1px solid var(--footer-line);
+  background: var(--footer-bg);
+  color: var(--footer-fg);
+  font-family: "Inter", sans-serif;
+
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+
+/* CONTAINER */
+
+.footer-container {
+  width: min(1250px, calc(100% - 80px));
+  margin-inline: auto;
+}
+
+
+/* FOOTER TOP */
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding-bottom: 25px;
+}
+
+
+/* BRAND */
+
+.footer-brand {
+  font-family: "Anton", sans-serif;
+  font-size: 35px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--footer-fg);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.footer-brand span {
+  color: var(--footer-red);
+}
+
+.footer-brand:hover {
+  color: var(--footer-red);
+}
+
+
+/* FOOTER LINKS */
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  font-family: "Space Mono", monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.footer-links a {
+  padding: 4px 0;
+  color: var(--footer-fg);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--footer-red);
+}
+
+.footer-brand:focus-visible,
+.footer-links a:focus-visible {
+  outline: 2px solid var(--footer-red);
+  outline-offset: 4px;
+}
+
+
+/* FOOTER BOTTOM */
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--footer-line);
+  color: var(--footer-muted);
+  font-family: "Space Mono", monospace;
+  font-size: 9px;
+
+  transition: border-color 0.35s ease, color 0.35s ease;
+}
+
+
+/* =========================================
+   FOOTER — DARK MODE
+   Only the variables change.
+========================================= */
+
+html[data-bs-theme="dark"] .site-footer {
+  --footer-bg: #111111;
+  --footer-fg: #f4f2ea;
+  --footer-muted: #a19d95;
+  --footer-line: rgba(244, 242, 234, 0.17);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+
+  .footer-container {
+    width: min(100% - 48px, 760px);
+  }
+
+}
+
+
+@media (max-width: 700px) {
+
+  .footer-container {
+    width: calc(100% - 36px);
+  }
+
+  .footer-top,
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-links {
+    gap: 11px 15px;
+  }
+
+}
+
+
+@media (max-width: 380px) {
+
+  .footer-brand {
+    font-size: 31px;
+  }
+
+  .footer-links {
+    gap: 8px 12px;
+    font-size: 8px;
+  }
+
+  .footer-bottom {
+    font-size: 8px;
+    line-height: 1.8;
+  }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .site-footer,
+  .site-footer * {
+    transition-duration: 0.01ms !important;
+  }
+
+}

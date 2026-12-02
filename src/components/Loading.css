@@ -1,0 +1,141 @@
+/* Fonts are loaded once in public/index.html (no @import here). */
+
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  /* one step BELOW the custom cursor (99998 / 99999) so the cursor
+     stays visible on top of the loader */
+  z-index: 99990;
+  background: #000;
+  overflow: hidden;
+  user-select: none;
+  cursor: pointer;
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Transparent during final website reveal */
+.loader-overlay.is-revealing {
+  background: transparent;
+  pointer-events: none;
+}
+
+/* Main content behind shutters */
+.loader-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+/* Photo layer (no filter here: it is applied once per photo below,
+   instead of re-filtering the whole screen on every flash) */
+.loader-photos {
+  position: absolute;
+  inset: 0;
+}
+
+.loader-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  filter: grayscale(100%) contrast(125%) brightness(95%);
+  will-change: opacity;
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+
+/* Main typography */
+.loader-word {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 0 2vw;
+
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+  font-weight: 400;
+
+  font-size: clamp(6.5rem, 26vw, 32rem);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+
+  text-transform: uppercase;
+  color: #dc261b;
+  text-align: center;
+  white-space: nowrap;
+
+  transform: scaleY(1.18);
+
+  pointer-events: none;
+}
+
+.loader-word:empty {
+  display: none;
+}
+
+/* Shutters stay ABOVE all words and photos */
+.loader-shutter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(50% + 1px);
+
+  background: #000;
+
+  z-index: 10;
+  pointer-events: none;
+
+  will-change: transform;
+  transform: scaleY(0);
+}
+
+.loader-shutter--top {
+  top: 0;
+  transform-origin: top center;
+}
+
+.loader-shutter--bottom {
+  bottom: 0;
+  transform-origin: bottom center;
+}
+
+/* Audio hint */
+.loader-hint {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+
+  z-index: 20;
+
+  font-family: "Space Mono", "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+
+  color: #dc261b;
+  opacity: 0;
+
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .loader-word {
+    font-size: clamp(4rem, 23vw, 10rem);
+    padding: 0 3vw;
+  }
+
+  .loader-hint {
+    right: 12px;
+    bottom: 12px;
+    font-size: 10px;
+  }
+}
