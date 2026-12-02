@@ -373,7 +373,7 @@ export default function Loading({
       cancelAnimationFrame(raf);
       unlockScroll();
     };
-  }, [isOpen, photosKey, extraKey]);
+ }, [isOpen, photosKey, extraKey, extraAssets, photos.length]);
 
   // Audio toggle.
   const handleClick = () => {
