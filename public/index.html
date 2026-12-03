@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <!-- Restore the saved theme BEFORE anything paints (no light flash in dark mode) -->
+    <!-- Restore saved theme before page paints -->
     <script>
       try {
         var t = localStorage.getItem("theme");
@@ -14,21 +15,86 @@
       } catch (e) {}
     </script>
 
-    <!-- Default title (App.js changes it per page once the site starts) -->
-    <title>Meer's Portfolio</title>
+    <!-- Primary SEO -->
+    <title>Meer Muhammad | Web Developer & Portfolio</title>
+
     <meta
       name="description"
-      content="Meer Muhammad — web developer from Karachi, Pakistan. Portfolio of frontend and full-stack projects."
+      content="Explore Meer Muhammad's portfolio, a web developer from Karachi, Pakistan, building creative websites, interactive user experiences, and full-stack web applications."
     />
+
+    <meta name="author" content="Meer Muhammad" />
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow" />
     <meta name="theme-color" content="#f4f2ea" />
 
-    <!-- Tab icon (logo) -->
+    <!-- Canonical URL -->
+    <link
+      rel="canonical"
+      href="https://meer-portfolio-2026.vercel.app/"
+    />
+
+    <!-- Open Graph: WhatsApp, LinkedIn, Facebook sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Meer Muhammad Portfolio" />
+    <meta
+      property="og:title"
+      content="Meer Muhammad | Web Developer & Portfolio"
+    />
+    <meta
+      property="og:description"
+      content="Discover Meer Muhammad's web development portfolio, creative projects, interactive websites, and full-stack applications."
+    />
+    <meta
+      property="og:url"
+      content="https://meer-portfolio-2026.vercel.app/"
+    />
+
+    <!-- Twitter / X sharing -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Meer Muhammad | Web Developer & Portfolio"
+    />
+    <meta
+      name="twitter:description"
+      content="Explore Meer Muhammad's portfolio of creative websites, frontend experiences, and full-stack web projects."
+    />
+
+    <!-- Structured Data: Personal Portfolio -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Meer Muhammad",
+        "url": "https://meer-portfolio-2026.vercel.app/",
+        "jobTitle": "Web Developer",
+        "description": "Web developer from Karachi, Pakistan, focused on creative websites, interactive experiences, and full-stack web applications.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Karachi",
+          "addressCountry": "PK"
+        }
+      }
+    </script>
+
+    <!-- Tab icon / Logo -->
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="96x96" href="%PUBLIC_URL%/favicon-96x96.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="96x96"
+      href="%PUBLIC_URL%/favicon-96x96.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="%PUBLIC_URL%/apple-touch-icon.png"
+    />
     <link rel="manifest" href="%PUBLIC_URL%/site.webmanifest" />
 
-    <!-- Fonts (one set, used by every page) -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -36,15 +102,16 @@
       rel="stylesheet"
     />
 
-    <!-- Preload the two big images.
-         These file names MUST match the real files in /public and the paths in
-         LandingPage.jsx (HERO_PHOTO), About.jsx (PORTRAIT_SRC) and App.js (WARM_ASSETS). -->
+    <!-- Preload main portfolio images -->
     <link rel="preload" as="image" href="/meer.webp" />
     <link rel="preload" as="image" href="/portrait.png" />
   </head>
 
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      This portfolio requires JavaScript to display its interactive content.
+    </noscript>
+
     <div id="root"></div>
   </body>
 </html>

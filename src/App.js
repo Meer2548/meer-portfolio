@@ -46,13 +46,32 @@ const PROTECT_CONTENT = true;
 
 /* Tab title: "Meer | About", "Meer | Work", ...
    Change the words below to whatever you like. */
-const SITE_NAME = "Meer";
-const PAGE_TITLES = {
-  "/": "Home",
-  "/about": "About",
-  "/services": "Services",
-  "/work": "Work",
-  "/contact": "Contact",
+const PAGE_SEO = {
+  "/": {
+    title: "Meer Muhammad | Web Developer in Karachi",
+    description:
+      "Explore Meer Muhammad's portfolio, a web developer in Karachi, Pakistan, creating modern websites, interactive user experiences, and full-stack web applications.",
+  },
+  "/about": {
+    title: "About Meer Muhammad | Web Developer",
+    description:
+      "Learn about Meer Muhammad, a web developer from Karachi, Pakistan, studying software engineering and building creative web experiences.",
+  },
+  "/services": {
+    title: "Web Development Services | Meer Muhammad",
+    description:
+      "Explore web development services by Meer Muhammad, including responsive website design, frontend development, full-stack applications, and interactive web experiences.",
+  },
+  "/work": {
+    title: "Web Development Projects & Portfolio | Meer Muhammad",
+    description:
+      "Explore Meer Muhammad's web development projects, including React websites, Laravel applications, creative frontend experiences, and full-stack projects.",
+  },
+  "/contact": {
+    title: "Contact Meer Muhammad | Web Developer",
+    description:
+      "Get in touch with Meer Muhammad, a web developer from Karachi, Pakistan, for website development, creative web projects, and collaboration opportunities.",
+  },
 };
 
 /* =====================================
@@ -104,15 +123,63 @@ function ScrollToTop() {
 }
 
 /* Sets the browser tab title for the current page */
+/* Updates SEO metadata for the current page */
 function PageTitle() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    /* "/about/" and "/about" both match */
     const path = pathname.replace(/\/+$/, "") || "/";
-    const page = PAGE_TITLES[path];
+    const seo = PAGE_SEO[path] || PAGE_SEO["/"];
 
-    document.title = page ? `${SITE_NAME} | ${page}` : SITE_NAME;
+    // Browser tab title
+    document.title = seo.title;
+
+    // Update or create meta tags
+    const updateMeta = (name, content, attribute = "name") => {
+      let element = document.querySelector(
+        `meta[${attribute}="${name}"]`
+      );
+
+      if (!element) {
+        element = document.createElement("meta");
+        element.setAttribute(attribute, name);
+        document.head.appendChild(element);
+      }
+
+      element.setAttribute("content", content);
+    };
+
+    // Standard SEO description
+    updateMeta("description", seo.description);
+
+    // Open Graph metadata
+    updateMeta("og:title", seo.title, "property");
+    updateMeta("og:description", seo.description, "property");
+    updateMeta(
+      "og:url",
+      `https://meer-portfolio-2026.vercel.app${path === "/" ? "/" : path}`,
+      "property"
+    );
+
+    // Twitter / X metadata
+    updateMeta("twitter:title", seo.title);
+    updateMeta("twitter:description", seo.description);
+
+    // Canonical URL for current route
+    let canonical = document.querySelector(
+      'link[rel="canonical"]'
+    );
+
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+
+    canonical.setAttribute(
+      "href",
+      `https://meer-portfolio-2026.vercel.app${path === "/" ? "/" : path}`
+    );
   }, [pathname]);
 
   return null;
