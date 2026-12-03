@@ -42,7 +42,7 @@ const SESSION_KEY = "loaderSeen";
 
 /* true = block right-click, F12, Ctrl+U, Ctrl+S, Ctrl+Shift+I/J/C.
    (It does not really protect the code, so false is recommended.) */
-const PROTECT_CONTENT = true;
+const PROTECT_CONTENT = false;
 
 /* Tab title: "Meer | About", "Meer | Work", ...
    Change the words below to whatever you like. */

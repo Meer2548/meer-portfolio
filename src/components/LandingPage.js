@@ -1198,9 +1198,9 @@ function LandingPage() {
         ref={heroRef}
       >
         {/* the page's one real h1 (visually hidden) */}
-        <h1 className="hero-seo-title">
-          Hello, meet Muhammad — a developer, thinker and maker with an edge.
-        </h1>
+       <h1 className="hero-seo-title">
+  Meer Muhammed — Web Developer in Karachi, Pakistan
+</h1>
 
         <div className="stage">
           <FillWord
@@ -1227,7 +1227,7 @@ function LandingPage() {
           >
             <motion.img
               src={HERO_PHOTO}
-              alt="Meer"
+              alt="Portrait of Meer Muhammed, web developer based in Karachi, Pakistan"
               loading="eager"
               decoding="async"
               draggable={false}
@@ -1362,7 +1362,7 @@ function LandingPage() {
           <div>
             <ScrollWords
               className="about-copy"
-              text="I'm Meer Muhammed, a developer who enjoys bringing ideas to life through the web. I'm building my skills in frontend and backend development and exploring how thoughtful design and reliable functionality work together."
+              text="I'm Meer Muhammad, a web developer based in Karachi, Pakistan, and a Software Engineering student at Aptech. I enjoy building modern, responsive web applications using frontend and backend technologies. I'm passionate about bringing ideas to life through thoughtful design, clean code, and reliable functionality."
             />
 
             <Reveal as="p" className="about-copy">
